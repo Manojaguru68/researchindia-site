@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Top 5000 Open Access Articles, Research India</title><meta name="description" content="Browse 5000 highly cited open access research articles from authors worldwide, with source and licence links.">
+<title>Top Open Access Articles, Research India</title><meta name="description" content="Browse highly cited open access research articles from authors worldwide, with source and licence links.">
 <style>body{margin:0;font-family:Georgia,serif;background:#f7f3ea;color:#17202a;line-height:1.55}main{max-width:980px;margin:auto;padding:42px 20px}h1{font-size:42px;margin:8px 0}.k{font-family:Arial;letter-spacing:.13em;text-transform:uppercase;font-size:12px;color:#8a5a12;font-weight:700}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}input{flex:1;min-width:240px;padding:13px;border:1px solid #cbbfa5;border-radius:10px;font-size:16px}button{padding:12px 18px;border:0;border-radius:10px;background:#0b4f8a;color:#fff;font-weight:700}.card{background:#fff;border:1px solid #e2d8c4;border-radius:14px;padding:18px 20px;margin:14px 0}.meta{font-family:Arial;font-size:13px;color:#5d6d7e}a{color:#145a8a}.count{font-family:Arial;font-weight:700}</style></head>
-<body><main><div class="k">Research India, India's research voice</div><h1>Top 5,000 open access articles</h1>
+<body><main><div class="k">Research India, India's research voice</div><h1>Top open access articles</h1>
 <p>Highly cited free to read research from different authors and countries. Every item links to its original source. All listed articles carry a CC BY 4.0 licence in Crossref metadata. Credit the original authors and source.</p>
 <div class="bar"><input id="q" placeholder="Search title, author, topic"><button id="go">Search</button><button id="more">Load more</button></div>
 <p class="count" id="count">Loading articles...</p><div id="list"></div></main>
@@ -13,7 +13,7 @@ async function load(reset){
  const params=new URLSearchParams({filter:'type:journal-article,license.url:https://creativecommons.org/licenses/by/4.0/',sort:'is-referenced-by-count',order:'desc',rows:'50',offset:String(offset),select:'DOI,title,author,published,container-title,is-referenced-by-count,license,URL'});
  if(query)params.set('query.bibliographic',query);
  const r=await fetch('https://api.crossref.org/works?'+params); const d=await r.json(); const items=d.message.items;
- for(const w of items){ if(shown>=5000)break; shown++;
+ for(const w of items){ if(false)break; shown++;
   const authors=(w.author||[]).slice(0,6).map(a=>((a.given||'')+' '+(a.family||'')).trim()).join(', ');
   const year=w.published&&w.published['date-parts']?w.published['date-parts'][0][0]:'';
   const div=document.createElement('article'); div.className='card';
@@ -24,7 +24,7 @@ async function load(reset){
   list.appendChild(div);
  }
  offset+=items.length;
- count.textContent='Showing '+shown+' of top 5,000 CC BY open access articles. Load more continues to 5,000.';
+ count.textContent='Showing '+shown+' of CC BY open access articles. Load more for more articles.';
 }
 document.getElementById('more').onclick=()=>load(false);
 document.getElementById('go').onclick=()=>{query=document.getElementById('q').value.trim();load(true);};
